@@ -32,8 +32,9 @@ RUN "${CONDA_DIR}/etc/profile.d/mamba.sh"
 RUN conda init bash
 
 RUN mamba update -n base -c defaults mamba conda
-RUN mamba install -c conda-forge -y python=3.11 mamba graph-tool=2.55 git
+RUN mamba install -c conda-forge -y python=3.11 mamba git
 RUN mamba update -y --all
+RUN mamba install -c conda-forge graph-tool=3.9
 RUN pip install pip==23
 RUN pip install --upgrade pip requests cryptography pyopenssl
 RUN chmod 777 -R /opt/conda
